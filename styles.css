@@ -1,0 +1,97 @@
+/* =========================
+   MOBILE FIRST
+   ========================= */
+
+:root {
+  --color: #6a2a8c;
+  --soft: color-mix(in srgb, var(--color), white 70%);
+}
+
+/* Base */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* FLEXBOX (navegación) */
+.nav {
+  display: flex;
+  flex-direction: column; /* mobile */
+  background: var(--color);
+}
+
+.nav a {
+  color: white;
+  padding: 1rem;
+  text-decoration: none;
+}
+
+/* GRID (contenido) */
+.container {
+  display: grid;
+  grid-template-columns: 1fr; /* mobile */
+  gap: 10px;
+  padding: 10px;
+}
+
+.card {
+  background: var(--soft);
+  padding: 40px;
+  text-align: center;
+  font-size: 2rem;
+}
+
+/* =========================
+   TABLET (mobile-first)
+   ========================= */
+@media (width >= 600px) {
+  
+  .nav {
+    flex-direction: row; /* cambia con flex */
+    justify-content: space-around;
+  }
+
+  .container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =========================
+   DESKTOP (mobile-first)
+   ========================= */
+@media (width >= 1024px) {
+  
+  .container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* =========================
+   DESKTOP FIRST (ejemplo)
+   ========================= */
+
+/* Estilos base pensados para escritorio */
+.header {
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+}
+
+.footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Se reduce para pantallas pequeñas */
+@media (width <= 768px) {
+  .header {
+    font-size: 0.8rem;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
